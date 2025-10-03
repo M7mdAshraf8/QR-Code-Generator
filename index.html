@@ -25,6 +25,24 @@
         <button id="btn" type="button">Generate QR Code</button>
       </form>
     </div>
-    <script src="/assets/js/index.js"></script>
+    <script>
+      const input = document.getElementById("inp");
+      const qrcodeContainer = document.getElementById("qrcode-container");
+      const qrimg = document.getElementById("qrimg");
+      const btn = document.getElementById("btn");
+
+      btn.addEventListener("click", () => {
+
+        if (input.value) {
+          qrimg.setAttribute(
+            "src",
+            `https://api.qrserver.com/v1/create-qr-code/?size=300x150&data=${input.value}`
+          );
+          qrcodeContainer.style.display = "flex";
+        } else {t
+          alert("Please Enter Text!");
+        }
+      });
+    </script>
   </body>
 </html>
